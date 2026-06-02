@@ -81,7 +81,7 @@
 -->
 <MediaSettings>
     <!-- Each camcorder profile defines a set of predefined configuration parameters -->
-    <CamcorderProfiles cameraId="0" startOffsetMs="100" >
+    <CamcorderProfiles cameraId="0">
 
         <EncoderProfile quality="2160p" fileFormat="mp4" duration="60">
             <Video codec="hevc"
@@ -215,7 +215,7 @@
 
     </CamcorderProfiles>
 
-    <CamcorderProfiles cameraId="1" startOffsetMs="100">
+    <CamcorderProfiles cameraId="1">
 
         <EncoderProfile quality="1080p" fileFormat="mp4" duration="60">
             <Video codec="h264"
@@ -324,7 +324,7 @@
 
     </CamcorderProfiles>
 
-    <CamcorderProfiles cameraId="2" startOffsetMs="100">
+    <CamcorderProfiles cameraId="2">
 
         <EncoderProfile quality="1080p" fileFormat="mp4" duration="60">
             <Video codec="h264"
@@ -433,7 +433,7 @@
 
     </CamcorderProfiles>
 
-    <CamcorderProfiles cameraId="3" startOffsetMs="100">
+    <CamcorderProfiles cameraId="3">
 
         <EncoderProfile quality="1080p" fileFormat="mp4" duration="60">
             <Video codec="h264"
@@ -542,7 +542,7 @@
 
     </CamcorderProfiles>
 
-    <CamcorderProfiles cameraId="4" startOffsetMs="100">
+    <CamcorderProfiles cameraId="4">
 
         <EncoderProfile quality="1080p" fileFormat="mp4" duration="60">
             <Video codec="h264"

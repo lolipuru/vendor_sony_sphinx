@@ -4,6 +4,7 @@
 
 soong_namespace {
     imports: [
+        "vendor/sony/sm8150-common",
         "device/sony/sphinx",
         "hardware/qcom-caf/sm8150",
         "hardware/qcom-caf/wlan",
@@ -13,426 +14,6 @@ soong_namespace {
         "vendor/qcom/opensource/dataservices",
         "vendor/qcom/opensource/display",
     ],
-}
-
-cc_prebuilt_library_shared {
-    name: "com.qualcomm.qti.ant@1.0_vendor",
-    stem: "com.qualcomm.qti.ant@1.0",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/com.qualcomm.qti.ant@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/com.qualcomm.qti.ant@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "com.qualcomm.qti.dpm.api@1.0",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/com.qualcomm.qti.dpm.api@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/com.qualcomm.qti.dpm.api@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libdiag_system",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/libdiag_system.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libdiag_system.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libdpmctmgr",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/libdpmctmgr.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libdpmctmgr.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libdpmfdmgr",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/libdpmfdmgr.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libdpmfdmgr.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libdpmframework",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/libdpmframework.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "liblog",
-                "libhidlbase",
-                "libhardware",
-                "libhardware_legacy",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libdpmframework.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "liblog",
-                "libhidlbase",
-                "libhardware",
-                "libhardware_legacy",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libdpmtcm",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/libdpmtcm.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libdpmtcm.so",
-            ],
-            shared_libs: [
-                "libdiag_system",
-                "libbinder",
-                "libcutils",
-                "libutils",
-                "libdpmframework",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.tui_comm@1.0",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/system/lib/vendor.qti.hardware.tui_comm@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/vendor.qti.hardware.tui_comm@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libmmosal",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libmmosal.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libmmparser_lite",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system/lib64/libmmparser_lite.so",
-            ],
-            shared_libs: [
-                "libmmosal",
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
 }
 
 cc_prebuilt_library_shared {
@@ -1461,6 +1042,7 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
+    check_elf_files: false,
     relative_install_path: "camera/components",
     prefer: true,
     soc_specific: true,
@@ -1651,9 +1233,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/com.qualcomm.qti.dpm.api@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -1668,9 +1248,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/com.qualcomm.qti.dpm.api@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -1702,13 +1280,21 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libhardware",
                 "libgsl",
+                "vendor.qti.hardware.display.mapper@2.0",
+                "vendor.qti.hardware.display.mapper@3.0",
+                "android.hardware.graphics.mapper@3.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "vendor.qti.hardware.display.mapper@4.0",
+                "android.hardware.graphics.mapper@4.0",
+                "android.hardware.graphics.mapper@2.0",
+                "libhidlbase",
+                "libutils",
                 "libdl",
                 "libz",
                 "liblog",
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
         android_arm64: {
@@ -1720,13 +1306,21 @@ cc_prebuilt_library_shared {
                 "libcutils",
                 "libhardware",
                 "libgsl",
+                "vendor.qti.hardware.display.mapper@2.0",
+                "vendor.qti.hardware.display.mapper@3.0",
+                "android.hardware.graphics.mapper@3.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "vendor.qti.hardware.display.mapper@4.0",
+                "android.hardware.graphics.mapper@4.0",
+                "android.hardware.graphics.mapper@2.0",
+                "libhidlbase",
+                "libutils",
                 "libdl",
                 "libz",
                 "liblog",
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
     },
@@ -1757,7 +1351,6 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
         android_arm64: {
@@ -1774,7 +1367,6 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
     },
@@ -1804,7 +1396,6 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
         android_arm64: {
@@ -1820,12 +1411,10 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     relative_install_path: "egl",
     prefer: true,
     soc_specific: true,
@@ -1853,7 +1442,6 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
         android_arm64: {
@@ -1871,7 +1459,6 @@ cc_prebuilt_library_shared {
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
     },
@@ -1918,7 +1505,6 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     relative_install_path: "egl",
     prefer: true,
     soc_specific: true,
@@ -1937,13 +1523,12 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcutils",
-                "libdl",
-                "libz",
                 "liblog",
+                "libz",
+                "libdl",
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
         android_arm64: {
@@ -1952,18 +1537,16 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcutils",
-                "libdl",
-                "libz",
                 "liblog",
+                "libz",
+                "libdl",
                 "libc++",
                 "libc",
                 "libm",
-                "libdl",
             ],
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     relative_install_path: "egl",
     prefer: true,
     soc_specific: true,
@@ -2039,12 +1622,11 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.hardware.gatekeeper@1.0",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
-                "libkeymasterdeviceutils",
                 "liblog",
                 "libcutils",
+                "libkeymasterdeviceutils",
+                "libqcbor",
                 "libc++",
                 "libc",
                 "libm",
@@ -2058,12 +1640,11 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.hardware.gatekeeper@1.0",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
-                "libkeymasterdeviceutils",
                 "liblog",
                 "libcutils",
+                "libkeymasterdeviceutils",
+                "libqcbor",
                 "libc++",
                 "libc",
                 "libm",
@@ -2488,6 +2069,72 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vulkan.adreno",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/vulkan.adreno.so",
+            ],
+            shared_libs: [
+                "libadreno_utils",
+                "libgsl",
+                "libz",
+                "liblog",
+                "libllvm-glnext",
+                "libcutils",
+                "libhardware",
+                "libnativewindow",
+                "vendor.qti.hardware.display.mapper@2.0",
+                "android.hardware.graphics.mapper@2.0",
+                "vendor.qti.hardware.display.mapper@3.0",
+                "android.hardware.graphics.mapper@3.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "libhidlbase",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/vulkan.adreno.so",
+            ],
+            shared_libs: [
+                "libadreno_utils",
+                "libgsl",
+                "libz",
+                "liblog",
+                "libllvm-glnext",
+                "libcutils",
+                "libhardware",
+                "libnativewindow",
+                "vendor.qti.hardware.display.mapper@2.0",
+                "android.hardware.graphics.mapper@2.0",
+                "vendor.qti.hardware.display.mapper@3.0",
+                "android.hardware.graphics.mapper@3.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "libhidlbase",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libC2D2",
     owner: "sony",
     strip: {
@@ -2544,6 +2191,14 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libgsl",
                 "libutils",
+                "libvndksupport",
+                "libgralloc.qti",
+                "libgralloctypes",
+                "vendor.qti.hardware.display.mapper@4.0",
+                "android.hardware.graphics.mapper@4.0",
+                "vendor.qti.hardware.display.mapperextensions@1.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "libhidlbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -2559,6 +2214,14 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libgsl",
                 "libutils",
+                "libvndksupport",
+                "libgralloc.qti",
+                "libgralloctypes",
+                "vendor.qti.hardware.display.mapper@4.0",
+                "android.hardware.graphics.mapper@4.0",
+                "vendor.qti.hardware.display.mapperextensions@1.0",
+                "vendor.qti.hardware.display.mapperextensions@1.1",
+                "libhidlbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -2567,7 +2230,6 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -2675,8 +2337,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "liblog",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libhardware",
                 "libhidlmemory",
                 "android.hidl.allocator@1.0",
@@ -2695,8 +2355,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "liblog",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libhardware",
                 "libhidlmemory",
                 "android.hidl.allocator@1.0",
@@ -2726,6 +2384,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcutils",
+                "libvndksupport",
                 "libc++",
                 "libc",
                 "libm",
@@ -2738,6 +2397,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libcutils",
+                "libvndksupport",
                 "libc++",
                 "libc",
                 "libm",
@@ -2806,7 +2466,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
                 "liblog",
                 "libcutils",
                 "libutils",
@@ -2823,7 +2482,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libhidlbase",
-                "libhidltransport",
                 "liblog",
                 "libcutils",
                 "libutils",
@@ -2917,6 +2575,43 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "liblog",
                 "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libVkLayer_q3dtools",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libVkLayer_q3dtools.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libz",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libVkLayer_q3dtools.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libz",
                 "libc",
                 "libm",
                 "libdl",
@@ -4017,6 +3712,45 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libcdfw_remote_api",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libcdfw_remote_api.so",
+            ],
+            shared_libs: [
+                "libgps.utils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcdfw_remote_api.so",
+            ],
+            shared_libs: [
+                "libgps.utils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libcdsp_default_listener",
     owner: "sony",
     strip: {
@@ -4541,9 +4275,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libdpmqmihal.so",
             ],
             shared_libs: [
-                "libhwbinder",
                 "libhidlbase",
-                "libhidltransport",
                 "liblog",
                 "libcutils",
                 "libbase",
@@ -4562,9 +4294,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libdpmqmihal.so",
             ],
             shared_libs: [
-                "libhwbinder",
                 "libhidlbase",
-                "libhidltransport",
                 "liblog",
                 "libcutils",
                 "libbase",
@@ -4605,7 +4335,6 @@ cc_prebuilt_library_shared {
                 "libdrm",
                 "libtinyxml2",
                 "libhidlbase",
-                "libhidltransport",
                 "android.frameworks.sensorservice@1.0",
                 "libtinyxml",
                 "libc++",
@@ -4628,7 +4357,6 @@ cc_prebuilt_library_shared {
                 "libdrm",
                 "libtinyxml2-v34",
                 "libhidlbase",
-                "libhidltransport",
                 "android.frameworks.sensorservice@1.0",
                 "libtinyxml",
                 "libc++",
@@ -5140,10 +4868,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libgps.utils.so",
             ],
             shared_libs: [
-                "libprocessgroup",
                 "libutils",
                 "libcutils",
                 "liblog",
+                "libprocessgroup",
                 "libc++",
                 "libc",
                 "libm",
@@ -5155,10 +4883,49 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libgps.utils.so",
             ],
             shared_libs: [
-                "libprocessgroup",
                 "libutils",
                 "libcutils",
                 "liblog",
+                "libprocessgroup",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgpudataproducer",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libgpudataproducer.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libz",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libgpudataproducer.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libz",
                 "libc++",
                 "libc",
                 "libm",
@@ -5212,7 +4979,6 @@ cc_prebuilt_library_shared {
         },
     },
     compile_multilib: "both",
-    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -5435,55 +5201,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libizat_core",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libizat_core.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "libloc_core",
-                "libgps.utils",
-                "libloc_api_v02",
-                "libsqlite",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libizat_core.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "libloc_core",
-                "libgps.utils",
-                "libloc_api_v02",
-                "libsqlite",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libkeymasterdeviceutils",
     owner: "sony",
     strip: {
@@ -5495,11 +5212,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libkeymasterdeviceutils.so",
             ],
             shared_libs: [
+                "libion",
                 "libcutils",
                 "libQSEEComAPI",
                 "liblog",
                 "libcrypto",
-                "libion",
                 "libspcom",
                 "libc++",
                 "libc",
@@ -5512,11 +5229,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libkeymasterdeviceutils.so",
             ],
             shared_libs: [
+                "libion",
                 "libcutils",
                 "libQSEEComAPI",
                 "liblog",
                 "libcrypto",
-                "libion",
                 "libspcom",
                 "libc++",
                 "libc",
@@ -5546,6 +5263,7 @@ cc_prebuilt_library_shared {
                 "libcrypto",
                 "libkeymasterdeviceutils",
                 "libkeymasterutils",
+                "libqcbor",
                 "libc++",
                 "libc",
                 "libm",
@@ -5561,6 +5279,7 @@ cc_prebuilt_library_shared {
                 "libcrypto",
                 "libkeymasterdeviceutils",
                 "libkeymasterutils",
+                "libqcbor",
                 "libc++",
                 "libc",
                 "libm",
@@ -5771,55 +5490,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libloc_api_v02",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libloc_api_v02.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "libqmi_cci",
-                "libqmi_common_so",
-                "libloc_core",
-                "libgps.utils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libloc_api_v02.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "libqmi_cci",
-                "libqmi_common_so",
-                "libloc_core",
-                "libgps.utils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libloc_core",
     owner: "sony",
     strip: {
@@ -5831,10 +5501,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libloc_core.so",
             ],
             shared_libs: [
-                "liblog",
                 "libutils",
                 "libcutils",
                 "libgps.utils",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -5846,10 +5516,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libloc_core.so",
             ],
             shared_libs: [
-                "liblog",
                 "libutils",
                 "libcutils",
                 "libgps.utils",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -6007,7 +5677,12 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libminksocket.so",
             ],
             shared_libs: [
+                "libqrtr",
+                "libcutils",
+                "liblog",
+                "libc++",
                 "libc",
+                "libm",
                 "libdl",
             ],
         },
@@ -6016,7 +5691,12 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libminksocket.so",
             ],
             shared_libs: [
+                "libqrtr",
+                "libcutils",
+                "liblog",
+                "libc++",
                 "libc",
+                "libm",
                 "libdl",
             ],
         },
@@ -6305,11 +5985,12 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libswiqisettinghelper",
+                "liblog",
                 "libutils",
                 "libOpenCL",
+                "libdevice_security_vendor",
+                "libcrypto",
                 "libcutils",
-                "liblog",
-                "libbinder",
                 "libion",
                 "libc++",
                 "libc",
@@ -6323,11 +6004,12 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libswiqisettinghelper",
+                "liblog",
                 "libutils",
                 "libOpenCL",
+                "libdevice_security_vendor",
+                "libcrypto",
                 "libcutils",
-                "liblog",
-                "libbinder",
                 "libion",
                 "libc++",
                 "libc",
@@ -7179,14 +6861,14 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcrypto",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
                 "libcutils",
                 "libkeymasterdeviceutils",
                 "libkeymasterutils",
                 "libbase",
+                "libqcbor",
                 "android.hardware.keymaster@4.0",
+                "android.hardware.keymaster@4.1",
                 "libc++",
                 "libc",
                 "libm",
@@ -7201,14 +6883,14 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcrypto",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
                 "libcutils",
                 "libkeymasterdeviceutils",
                 "libkeymasterutils",
                 "libbase",
+                "libqcbor",
                 "android.hardware.keymaster@4.0",
+                "android.hardware.keymaster@4.1",
                 "libc++",
                 "libc",
                 "libm",
@@ -7248,49 +6930,6 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libcutils",
                 "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libril-qcril-hook-oem",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libril-qcril-hook-oem.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "libril",
-                "libdiag",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libril-qcril-hook-oem.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "libutils",
-                "libril",
-                "libdiag",
                 "libc++",
                 "libc",
                 "libm",
@@ -7965,6 +7604,43 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libsoc_helper",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libsoc_helper.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libsoc_helper.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libsomc_camerapal",
     owner: "sony",
     strip: {
@@ -8101,10 +7777,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libspcom.so",
             ],
             shared_libs: [
+                "libion",
                 "libutils",
                 "libcutils",
                 "liblog",
-                "libion",
+                "libcrypto",
                 "libc++",
                 "libc",
                 "libm",
@@ -8116,10 +7793,11 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libspcom.so",
             ],
             shared_libs: [
+                "libion",
                 "libutils",
                 "libcutils",
                 "liblog",
-                "libion",
+                "libcrypto",
                 "libc++",
                 "libc",
                 "libm",
@@ -8615,10 +8293,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libtime_genoff.so",
             ],
             shared_libs: [
+                "libc",
                 "libcutils",
                 "liblog",
                 "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -8628,10 +8306,10 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libtime_genoff.so",
             ],
             shared_libs: [
+                "libc",
                 "libcutils",
                 "liblog",
                 "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -8705,6 +8383,7 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "vendor.qti.hardware.vpp@1.1",
                 "vendor.qti.hardware.vpp@1.2",
+                "vendor.qti.hardware.vpp@1.3",
                 "libvpplibrary",
                 "libcutils",
                 "libqdMetaData",
@@ -8727,6 +8406,7 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "vendor.qti.hardware.vpp@1.1",
                 "vendor.qti.hardware.vpp@1.2",
+                "vendor.qti.hardware.vpp@1.3",
                 "libvpplibrary",
                 "libcutils",
                 "libqdMetaData",
@@ -8836,6 +8516,9 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libvpplibrary.so",
             ],
             shared_libs: [
+                "libhidlbase",
+                "libutils",
+                "vendor.qti.hardware.capabilityconfigstore@1.0",
                 "libcutils",
                 "liblog",
                 "libqdMetaData",
@@ -8843,12 +8526,9 @@ cc_prebuilt_library_shared {
                 "libvpphvx",
                 "libadsprpc",
                 "libvpphcp",
-                "libC2D2",
                 "libpfter",
                 "libswiqisettinghelper",
-                "libutils",
                 "libbinder",
-                "libhidlbase",
                 "libhidltransport",
                 "vendor.somc.hardware.swiqi@1.0",
                 "vendor.somc.hardware.swiqi@1.0-impl",
@@ -8864,6 +8544,9 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libvpplibrary.so",
             ],
             shared_libs: [
+                "libhidlbase",
+                "libutils",
+                "vendor.qti.hardware.capabilityconfigstore@1.0",
                 "libcutils",
                 "liblog",
                 "libqdMetaData",
@@ -8871,12 +8554,9 @@ cc_prebuilt_library_shared {
                 "libvpphvx",
                 "libadsprpc",
                 "libvpphcp",
-                "libC2D2",
                 "libpfter",
                 "libswiqisettinghelper",
-                "libutils",
                 "libbinder",
-                "libhidlbase",
                 "libhidltransport",
                 "vendor.somc.hardware.swiqi@1.0",
                 "vendor.somc.hardware.swiqi@1.0-impl",
@@ -9214,6 +8894,73 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "nfc_nci_nxp",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/nfc_nci_nxp.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcutils",
+                "libhwbinder",
+                "libhardware",
+                "libmiscta",
+                "libhardware_legacy",
+                "libhidlbase",
+                "libhidltransport",
+                "liblog",
+                "libutils",
+                "android.hardware.nfc@1.0",
+                "android.hardware.nfc@1.1",
+                "android.hardware.secure_element@1.0",
+                "ese_spi_nxp",
+                "vendor.nxp.nxpese@1.0",
+                "vendor.nxp.eventprocessor@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/nfc_nci_nxp.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libcutils",
+                "libhwbinder",
+                "libhardware",
+                "libmiscta",
+                "libhardware_legacy",
+                "libhidlbase",
+                "libhidltransport",
+                "liblog",
+                "libutils",
+                "android.hardware.nfc@1.0",
+                "android.hardware.nfc@1.1",
+                "android.hardware.secure_element@1.0",
+                "ese_spi_nxp",
+                "vendor.nxp.nxpese@1.0",
+                "vendor.nxp.eventprocessor@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "sensors.ssc",
     owner: "sony",
     strip: {
@@ -9480,6 +9227,53 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "both",
     relative_install_path: "soundfx",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.nxp.eventprocessor@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/vendor.nxp.eventprocessor@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase-v32",
+                "libhidltransport",
+                "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.nxp.eventprocessor@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase-v32",
+                "libhidltransport",
+                "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
     prefer: true,
     soc_specific: true,
 }
@@ -10244,9 +10038,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.qti.hardware.fm@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10261,9 +10053,50 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.qti.hardware.fm@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qccsyshal@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/vendor.qti.hardware.qccsyshal@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.qccsyshal@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10377,9 +10210,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.qti.hardware.soter@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10394,9 +10225,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.qti.hardware.soter@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10425,9 +10254,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.qti.hardware.tui_comm@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10442,9 +10269,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.qti.hardware.tui_comm@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10472,9 +10297,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.qti.hardware.vpp@1.1.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10489,9 +10312,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.qti.hardware.vpp@1.1.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10520,9 +10341,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "vendor.qti.hardware.vpp@1.1",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10538,9 +10357,54 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "vendor.qti.hardware.vpp@1.1",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.vpp@1.3",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/vendor.qti.hardware.vpp@1.3.so",
+            ],
+            shared_libs: [
+                "vendor.qti.hardware.vpp@1.1",
+                "vendor.qti.hardware.vpp@1.2",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.vpp@1.3.so",
+            ],
+            shared_libs: [
+                "vendor.qti.hardware.vpp@1.1",
+                "vendor.qti.hardware.vpp@1.2",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10872,9 +10736,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.somc.hardware.miscta@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10889,9 +10751,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.somc.hardware.miscta@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10919,9 +10779,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.somc.hardware.security.secd@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -10936,9 +10794,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.somc.hardware.security.secd@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -11013,9 +10869,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/vendor.somc.hardware.swiqi@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -11030,9 +10884,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.somc.hardware.swiqi@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -12699,25 +12551,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqdMetaData_sony",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libqdMetaData_sony.so",
-            ],
-        },
-    },
-    compile_multilib: "32",
-    check_elf_files: false,
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libsmwrapper",
     owner: "sony",
     strip: {
@@ -12972,7 +12805,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libutils",
-                "libui",
+                "libui-v34",
                 "liblog",
                 "libcutils",
                 "libbinder",
@@ -13171,7 +13004,7 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcammw_util",
                 "libutils",
-                "libui",
+                "libui-v34",
                 "libc++",
                 "libc",
                 "libm",
@@ -13549,15 +13382,10 @@ cc_prebuilt_library_shared {
             srcs: [
                 "proprietary/vendor/lib/libsomc_pdnserv.so",
             ],
-            shared_libs: [
-                "libdl",
-                "liblog",
-                "libc",
-                "libm",
-            ],
         },
     },
     compile_multilib: "32",
+    check_elf_files: false,
     prefer: true,
     soc_specific: true,
 }
@@ -14915,7 +14743,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "android.hardware.gnss@1.1-impl-qti",
+    name: "android.hardware.gnss@2.1-impl-qti",
     owner: "sony",
     strip: {
         none: true,
@@ -14923,17 +14751,25 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/android.hardware.gnss@1.1-impl-qti.so",
+                "proprietary/vendor/lib64/hw/android.hardware.gnss@2.1-impl-qti.so",
             ],
             shared_libs: [
                 "liblog",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libcutils",
                 "libutils",
                 "android.hardware.gnss@1.0",
                 "android.hardware.gnss@1.1",
+                "android.hardware.gnss@2.0",
+                "android.hardware.gnss@2.1",
+                "android.hardware.gnss.measurement_corrections@1.0",
+                "android.hardware.gnss.measurement_corrections@1.1",
+                "android.hardware.gnss.visibility_control@1.0",
+                "android.hardware.health@1.0",
+                "android.hardware.health@2.0",
+                "android.hardware.health@2.1",
+                "android.hardware.power@1.2",
+                "libbase",
                 "libloc_core",
                 "libgps.utils",
                 "liblocation_api",
@@ -14951,7 +14787,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.qti.gnss@2.1-impl",
+    name: "vendor.qti.gnss@4.0-impl",
     owner: "sony",
     strip: {
         none: true,
@@ -14959,24 +14795,24 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/hw/vendor.qti.gnss@2.1-impl.so",
+                "proprietary/vendor/lib64/hw/vendor.qti.gnss@4.0-impl.so",
             ],
             shared_libs: [
                 "liblog",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
                 "android.hardware.gnss@1.0",
+                "android.hardware.gnss@1.1",
                 "vendor.qti.gnss@1.0",
                 "vendor.qti.gnss@1.1",
                 "vendor.qti.gnss@1.2",
                 "vendor.qti.gnss@2.0",
                 "vendor.qti.gnss@2.1",
+                "vendor.qti.gnss@3.0",
+                "vendor.qti.gnss@4.0",
                 "libloc_core",
                 "libgps.utils",
                 "liblocation_api",
-                "libflp",
                 "liblocationservice_glue",
                 "liblbs_core",
                 "libdataitems",
@@ -14984,6 +14820,41 @@ cc_prebuilt_library_shared {
                 "libxtadapter",
                 "libizat_core",
                 "libizat_client_api",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qseecom@1.0-impl",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so",
+            ],
+            shared_libs: [
+                "libbase",
+                "libhidlbase",
+                "libhidlmemory",
+                "libutils",
+                "libcutils",
+                "liblog",
+                "vendor.qti.hardware.qseecom@1.0",
+                "libQSEEComAPI",
+                "android.hidl.allocator@1.0",
+                "android.hidl.memory@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -15485,6 +15356,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libGPQTEEC_vendor.so",
             ],
             shared_libs: [
+                "libc",
                 "libcutils",
                 "libutils",
                 "liblog",
@@ -15493,7 +15365,6 @@ cc_prebuilt_library_shared {
                 "libQTEEConnector_vendor",
                 "vendor.qti.hardware.qteeconnector@1.0",
                 "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -15516,8 +15387,167 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libGPTEE_vendor.so",
             ],
             shared_libs: [
+                "libc",
                 "libcutils",
                 "libutils",
+                "liblog",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libasn1cper",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libasn1cper.so",
+            ],
+            shared_libs: [
+                "libasn1crtx",
+                "libasn1crt",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libasn1crt",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libasn1crt.so",
+            ],
+            shared_libs: [
+                "libasn1crtx",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libasn1crtx",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libasn1crtx.so",
+            ],
+            shared_libs: [
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libbatching",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libbatching.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libloc_core",
+                "libgps.utils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcacertclient",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcacertclient.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhidlbase",
+                "vendor.qti.hardware.cacert@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libcdfw",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libcdfw.so",
+            ],
+            shared_libs: [
+                "libgps.utils",
                 "liblog",
                 "libc++",
                 "libc",
@@ -15717,37 +15747,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libflp",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libflp.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libcutils",
-                "liblog",
-                "libloc_core",
-                "libizat_core",
-                "libgps.utils",
-                "liblbs_core",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libgdtap",
     owner: "sony",
     strip: {
@@ -15779,7 +15778,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libgeofence",
+    name: "libgeofencing",
     owner: "sony",
     strip: {
         none: true,
@@ -15787,7 +15786,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/libgeofence.so",
+                "proprietary/vendor/lib64/libgeofencing.so",
             ],
             shared_libs: [
                 "libutils",
@@ -15795,8 +15794,6 @@ cc_prebuilt_library_shared {
                 "libgps.utils",
                 "liblog",
                 "libloc_core",
-                "libizat_core",
-                "liblbs_core",
                 "libc++",
                 "libc",
                 "libm",
@@ -15974,6 +15971,66 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libizat_core",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libizat_core.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libloc_core",
+                "libgps.utils",
+                "libloc_api_v02",
+                "libsqlite",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libjnihelper",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libjnihelper.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libqmiservices",
+                "libqmi_cci",
+                "libcacertclient",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "liblbs_core",
     owner: "sony",
     strip: {
@@ -15997,6 +16054,65 @@ cc_prebuilt_library_shared {
                 "libmdmdetect",
                 "libperipheral_client",
                 "libpdmapper",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libloc_api_v02",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libloc_api_v02.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "libqmi_cci",
+                "libqmi_common_so",
+                "libloc_core",
+                "libgps.utils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libloc_socket",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libloc_socket.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libgps.utils",
                 "libc++",
                 "libc",
                 "libm",
@@ -16063,8 +16179,6 @@ cc_prebuilt_library_shared {
                 "liblbs_core",
                 "libdataitems",
                 "liblocation_api",
-                "libgeofence",
-                "libflp",
                 "libutils",
                 "libc++",
                 "libc",
@@ -16208,6 +16322,34 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "libqcbor",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmmosal_vendor",
+    stem: "libmmosal",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libmmosal.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -16425,6 +16567,38 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libqcc_file_agent",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqcc_file_agent.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libbase",
+                "libfmq",
+                "libhidlbase",
+                "libutils",
+                "vendor.qti.hardware.qccsyshal@1.0",
+                "libmmosal",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libqcrilFramework",
     owner: "sony",
     strip: {
@@ -16466,6 +16640,38 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "libqmi_cci",
                 "libqmiservices",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libqdma_file_agent",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libqdma_file_agent.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libbase",
+                "libfmq",
+                "libhidlbase",
+                "libutils",
+                "vendor.qti.hardware.qccsyshal@1.0",
+                "libmmosal",
                 "libc++",
                 "libc",
                 "libm",
@@ -17180,6 +17386,67 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libxtwifi_server_protocol",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libxtwifi_server_protocol.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "libasn1cper",
+                "libasn1crt",
+                "libasn1crtx",
+                "libloc_core",
+                "libgps.utils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libxtwifi_server_protocol_uri_v3",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libxtwifi_server_protocol_uri_v3.so",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libgps.utils",
+                "libasn1cper",
+                "libasn1crt",
+                "libasn1crtx",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "qcrild_librilutils",
     owner: "sony",
     strip: {
@@ -17268,9 +17535,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.display.color@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17299,9 +17564,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "vendor.display.color@1.0",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17331,9 +17594,103 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "vendor.display.color@1.0",
                 "vendor.display.color@1.1",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.3",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.3.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0",
+                "vendor.display.color@1.1",
+                "vendor.display.color@1.2",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.4",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.4.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0",
+                "vendor.display.color@1.1",
+                "vendor.display.color@1.2",
+                "vendor.display.color@1.3",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.display.color@1.5",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.display.color@1.5.so",
+            ],
+            shared_libs: [
+                "vendor.display.color@1.0",
+                "vendor.display.color@1.1",
+                "vendor.display.color@1.2",
+                "vendor.display.color@1.3",
+                "vendor.display.color@1.4",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17361,9 +17718,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.display.postproc@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17392,9 +17747,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "android.hardware.gnss@1.0",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17424,9 +17777,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.hardware.gnss@1.0",
                 "vendor.qti.gnss@1.0",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17457,9 +17808,7 @@ cc_prebuilt_library_shared {
                 "android.hardware.gnss@1.0",
                 "vendor.qti.gnss@1.0",
                 "vendor.qti.gnss@1.1",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17491,9 +17840,7 @@ cc_prebuilt_library_shared {
                 "vendor.qti.gnss@1.0",
                 "vendor.qti.gnss@1.1",
                 "vendor.qti.gnss@1.2",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17526,9 +17873,117 @@ cc_prebuilt_library_shared {
                 "vendor.qti.gnss@1.1",
                 "vendor.qti.gnss@1.2",
                 "vendor.qti.gnss@2.0",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.gnss@3.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.gnss@3.0.so",
+            ],
+            shared_libs: [
+                "android.hardware.gnss@1.0",
+                "vendor.qti.gnss@1.0",
+                "vendor.qti.gnss@1.1",
+                "vendor.qti.gnss@1.2",
+                "vendor.qti.gnss@2.0",
+                "vendor.qti.gnss@2.1",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.gnss@4.0-service",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.gnss@4.0-service.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libbase",
+                "libutils",
+                "libgps.utils",
+                "libqti_vndfwk_detect",
+                "libhidlbase",
+                "android.hardware.gnss@1.0",
+                "android.hardware.gnss@1.1",
+                "android.hardware.gnss@2.0",
+                "vendor.qti.gnss@1.0",
+                "vendor.qti.gnss@1.1",
+                "vendor.qti.gnss@1.2",
+                "vendor.qti.gnss@2.0",
+                "vendor.qti.gnss@2.1",
+                "vendor.qti.gnss@3.0",
+                "vendor.qti.gnss@4.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.gnss@4.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.gnss@4.0.so",
+            ],
+            shared_libs: [
+                "android.hardware.gnss@1.0",
+                "vendor.qti.gnss@1.0",
+                "vendor.qti.gnss@1.1",
+                "vendor.qti.gnss@1.2",
+                "vendor.qti.gnss@2.0",
+                "vendor.qti.gnss@2.1",
+                "vendor.qti.gnss@3.0",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -17559,6 +18014,34 @@ cc_prebuilt_library_shared {
                 "libhidlbase-v32",
                 "libhidltransport",
                 "libhwbinder",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.qseecom@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.qseecom@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -18483,39 +18966,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor.semc.hardware.thermal@1.0.so",
             ],
             shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.somc.hardware.modemswitcher@1.0",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.somc.hardware.modemswitcher@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
+                "libhidlbase",
                 "liblog",
                 "libutils",
                 "libcutils",
@@ -18747,6 +19198,380 @@ prebuilt_rfsa {
     src: "proprietary/vendor/lib/rfsa/adsp/libsomc_cornfrosty_skel.so",
     relative_install_path: "adsp",
     soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "com.qualcomm.qti.dpm.api@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/com.qualcomm.qti.dpm.api@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/com.qualcomm.qti.dpm.api@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdiag_system",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/libdiag_system.so",
+            ],
+            shared_libs: [
+                "vendor.qti.diaghal@1.0",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "android.hidl.allocator@1.0",
+                "android.hidl.memory@1.0",
+                "libhidlmemory",
+                "libc",
+                "libcutils",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdiag_system.so",
+            ],
+            shared_libs: [
+                "vendor.qti.diaghal@1.0",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "android.hidl.allocator@1.0",
+                "android.hidl.memory@1.0",
+                "libhidlmemory",
+                "libc",
+                "libcutils",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdpmctmgr",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/libdpmctmgr.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdpmctmgr.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdpmfdmgr",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/libdpmfdmgr.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdpmfdmgr.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdpmframework",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/libdpmframework.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libhidlbase",
+                "libhardware",
+                "libhardware_legacy",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdpmframework.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "liblog",
+                "libhidlbase",
+                "libhardware",
+                "libhardware_legacy",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libdpmtcm",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/libdpmtcm.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libdpmtcm.so",
+            ],
+            shared_libs: [
+                "libdiag_system",
+                "libbinder",
+                "libcutils",
+                "libutils",
+                "libdpmframework",
+                "com.qualcomm.qti.dpm.api@1.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.diaghal@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/vendor.qti.diaghal@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.qti.diaghal@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.tui_comm@1.0",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/system_ext/lib/vendor.qti.hardware.tui_comm@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.qti.hardware.tui_comm@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    system_ext_specific: true,
 }
 
 cc_prebuilt_library_shared {
@@ -19254,6 +20079,61 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libmmosal",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libmmosal.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libmmparser_lite",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libmmparser_lite.so",
+            ],
+            shared_libs: [
+                "libutils",
+                "libcutils",
+                "liblog",
+                "libmmosal",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.qti.hardware.data.cne.internal.api@1.0",
     owner: "sony",
     strip: {
@@ -19599,14 +20479,14 @@ cc_prebuilt_library_shared {
 }
 
 android_app_import {
-    name: "dpmserviceapp",
+    name: "CACertService",
     owner: "sony",
-    apk: "proprietary/system/priv-app/dpmserviceapp/dpmserviceapp.apk",
+    apk: "proprietary/vendor/app/CACertService/CACertService.apk",
     certificate: "platform",
     dex_preopt: {
         enabled: false,
     },
-    privileged: true,
+    soc_specific: true,
 }
 
 android_app_import {
@@ -19679,6 +20559,18 @@ android_app_import {
 }
 
 android_app_import {
+    name: "dpmserviceapp",
+    owner: "sony",
+    apk: "proprietary/system_ext/priv-app/dpmserviceapp/dpmserviceapp.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    privileged: true,
+    system_ext_specific: true,
+}
+
+android_app_import {
     name: "ims",
     owner: "sony",
     apk: "proprietary/system_ext/priv-app/ims/ims.apk",
@@ -19703,27 +20595,20 @@ android_app_import {
 }
 
 dex_import {
-    name: "com.qti.dpmframework",
-    owner: "sony",
-    jars: [
-        "proprietary/system/framework/com.qti.dpmframework.jar",
-    ],
-}
-
-dex_import {
-    name: "dpmapi",
-    owner: "sony",
-    jars: [
-        "proprietary/system/framework/dpmapi.jar",
-    ],
-}
-
-dex_import {
     name: "tcmclient",
     owner: "sony",
     jars: [
         "proprietary/system/framework/tcmclient.jar",
     ],
+}
+
+dex_import {
+    name: "com.qti.dpmframework",
+    owner: "sony",
+    jars: [
+        "proprietary/system_ext/framework/com.qti.dpmframework.jar",
+    ],
+    system_ext_specific: true,
 }
 
 dex_import {
@@ -19803,6 +20688,15 @@ dex_import {
     owner: "sony",
     jars: [
         "proprietary/system_ext/framework/com.quicinc.cne.constants-V2.1-java.jar",
+    ],
+    system_ext_specific: true,
+}
+
+dex_import {
+    name: "dpmapi",
+    owner: "sony",
+    jars: [
+        "proprietary/system_ext/framework/dpmapi.jar",
     ],
     system_ext_specific: true,
 }
@@ -19907,6 +20801,15 @@ dex_import {
 }
 
 prebuilt_etc_xml {
+    name: "android.hardware.gnss@2.1-service-qti.xml",
+    owner: "sony",
+    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.gnss@2.1-service-qti.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
+}
+
+prebuilt_etc_xml {
     name: "manifest_android.hardware.drm@1.3-service.widevine.xml",
     owner: "sony",
     src: "proprietary/vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml",
@@ -19915,35 +20818,13 @@ prebuilt_etc_xml {
     soc_specific: true,
 }
 
-cc_prebuilt_binary {
-    name: "dpmd",
+prebuilt_etc_xml {
+    name: "vendor.qti.gnss@4.0-service.xml",
     owner: "sony",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system/bin/dpmd",
-            ],
-            shared_libs: [
-                "libdpmframework",
-                "libdiag_system",
-                "libhwbinder",
-                "libhardware_legacy",
-                "libhidlbase",
-                "libhidltransport",
-                "libutils",
-                "com.qualcomm.qti.dpm.api@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
+    src: "proprietary/vendor/etc/vintf/manifest/vendor.qti.gnss@4.0-service.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+    soc_specific: true,
 }
 
 cc_prebuilt_binary {
@@ -20149,12 +21030,10 @@ cc_prebuilt_binary {
                 "libutils",
                 "libhardware_legacy",
                 "libhardware",
-                "libhwbinder",
-                "libhidlbase-v32",
+                "libhidlbase",
                 "libqmi_cci",
                 "libqmi_client_helper",
                 "libqmiservices",
-                "libhidltransport",
                 "libdpmqmihal",
                 "com.qualcomm.qti.dpm.api@1.0_vendor",
                 "libc++",
@@ -20285,10 +21164,44 @@ cc_prebuilt_binary {
                 "android.hardware.gatekeeper@1.0",
                 "libhardware",
                 "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
                 "libutils",
                 "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.gnss@2.1-service-qti",
+    owner: "sony",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.gnss@2.1-service-qti",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libbase",
+                "libutils",
+                "libgps.utils",
+                "libqti_vndfwk_detect",
+                "libhidlbase",
+                "android.hardware.gnss@1.0",
+                "android.hardware.gnss@1.1",
+                "android.hardware.gnss@2.0",
+                "android.hardware.gnss@2.1",
                 "libc++",
                 "libc",
                 "libm",
@@ -20319,9 +21232,7 @@ cc_prebuilt_binary {
                 "libbase",
                 "libutils",
                 "libhardware",
-                "libhwbinder",
                 "libhidlbase",
-                "libhidltransport",
                 "android.hardware.keymaster@4.0",
                 "libqtikeymaster4",
                 "libcrypto",
@@ -20342,21 +21253,96 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "illumination_service",
+    name: "android.hardware.keymaster@4.0-strongbox-service-qti",
     owner: "sony",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/bin/hw/illumination_service",
+                "proprietary/vendor/bin/hw/android.hardware.keymaster@4.0-strongbox-service-qti",
             ],
             shared_libs: [
-                "android.hardware.light@2.0",
                 "liblog",
                 "libcutils",
+                "libbase",
                 "libutils",
-                "libsys-utils",
-                "liblights-core",
                 "libhardware",
+                "libhidlbase",
+                "android.hardware.keymaster@4.0",
+                "libqtikeymaster4",
+                "libcrypto",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.keymaster@4.1-service-qti",
+    owner: "sony",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.keymaster@4.1-service-qti",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libbase",
+                "libutils",
+                "libhardware",
+                "libhidlbase",
+                "android.hardware.keymaster@4.0",
+                "android.hardware.keymaster@4.1",
+                "libqtikeymaster4",
+                "libcrypto",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.nfc@1.1-service",
+    owner: "sony",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.nfc@1.1-service",
+            ],
+            shared_libs: [
+                "nfc_nci_nxp",
+                "libbase",
+                "libcutils",
+                "libhardware",
+                "liblog",
+                "libutils",
+                "android.hardware.nfc@1.0",
+                "android.hardware.nfc@1.1",
+                "ese_spi_nxp",
+                "libhidlbase",
+                "libhidltransport",
+                "libhwbinder",
+                "vendor.nxp.nxpnfc@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -20419,12 +21405,11 @@ cc_prebuilt_binary {
                 "libbinder",
                 "libhardware_legacy",
                 "libhardware",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "android.hidl.base@1.0",
+                "libhidlbase",
                 "vendor.display.color@1.0",
                 "vendor.display.color@1.1",
                 "vendor.display.color@1.2",
+                "vendor.display.color@1.3",
                 "vendor.display.postproc@1.0",
                 "libsdm-disp-vndapis",
                 "libc++",
@@ -20444,28 +21429,19 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor.qti.gnss@2.1-service",
+    name: "vendor.qti.hardware.qseecom@1.0-service",
     owner: "sony",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/bin/hw/vendor.qti.gnss@2.1-service",
+                "proprietary/vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service",
             ],
             shared_libs: [
-                "liblog",
-                "libcutils",
                 "libbase",
-                "libutils",
-                "libhwbinder",
                 "libhidlbase",
-                "libhidltransport",
-                "android.hardware.gnss@1.0",
-                "android.hardware.gnss@1.1",
-                "vendor.qti.gnss@1.0",
-                "vendor.qti.gnss@1.1",
-                "vendor.qti.gnss@1.2",
-                "vendor.qti.gnss@2.0",
-                "vendor.qti.gnss@2.1",
+                "libutils",
+                "liblog",
+                "vendor.qti.hardware.qseecom@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -20557,9 +21533,7 @@ cc_prebuilt_binary {
                 "libbase",
                 "libutils",
                 "libhardware",
-                "libhwbinder",
                 "libhidlbase",
-                "libhidltransport",
                 "libbinder",
                 "vendor.qti.hardware.tui_comm@1.0_vendor",
                 "libc++",
@@ -20734,7 +21708,7 @@ cc_prebuilt_binary {
             shared_libs: [
                 "liblog",
                 "libutils",
-                "libhidlbase-v32",
+                "libhidlbase",
                 "libhidltransport",
                 "libmiscta",
                 "vendor.somc.hardware.security.secd@1.0",
@@ -20853,46 +21827,12 @@ cc_prebuilt_binary {
                 "libutils",
                 "libcutils",
                 "liblog",
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "libhardware",
-                "libhidlmemory",
-                "vendor.somc.hardware.miscta@1.0_vendor",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "vendor.somc.hardware.modemswitcher@1.0-service",
-    owner: "sony",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/vendor.somc.hardware.modemswitcher@1.0-service",
-            ],
-            shared_libs: [
-                "libutils",
-                "liblog",
                 "libhidlbase",
                 "libhidltransport",
                 "libhwbinder",
                 "libhardware",
                 "libhidlmemory",
-                "libril-qc-hal-qmi",
-                "vendor.somc.hardware.modemswitcher@1.0",
+                "vendor.somc.hardware.miscta@1.0_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -21122,7 +22062,6 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/keyprovd",
             ],
             shared_libs: [
-                "libhidlbase-v32",
                 "libsuntory",
                 "libcutils",
                 "liblog",
@@ -21187,6 +22126,7 @@ cc_prebuilt_binary {
                 "libutils",
                 "libcutils",
                 "libgps.utils",
+                "libqti_vndfwk_detect",
                 "libc++",
                 "libc",
                 "libm",
@@ -21303,6 +22243,7 @@ cc_prebuilt_binary {
             shared_libs: [
                 "libcutils",
                 "liblowi_client",
+                "libminksocket",
                 "libc++",
                 "libc",
                 "libm",
@@ -21590,8 +22531,8 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/ppd",
             ],
             shared_libs: [
-                "libutils",
-                "libhidltransport",
+                "libcutils",
+                "liblog",
                 "libhidlbase",
                 "vendor.display.postproc@1.0",
                 "libc++",
@@ -21919,7 +22860,6 @@ cc_prebuilt_binary {
                 "libqmi_common_so",
                 "libqmi_encdec",
                 "libutils",
-                "libhwbinder",
                 "libsensorndkbridge",
                 "android.hardware.sensors@1.0",
                 "android.frameworks.sensorservice@1.0",
@@ -22208,15 +23148,14 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/thermal-engine",
             ],
             shared_libs: [
-                "libhidlbase-v32",
                 "libcutils",
                 "liblog",
-                "libqmi_cci",
-                "libqmi_common_so",
                 "libmiscta",
+                "liblights-core",
                 "libidd",
                 "libprotobuf-c-idd",
-                "liblights-core",
+                "libqmi_common_so",
+                "libqmi_cci",
                 "libc++",
                 "libc",
                 "libm",
@@ -22241,12 +23180,44 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/time_daemon",
             ],
             shared_libs: [
+                "libc",
                 "liblog",
                 "libcutils",
                 "libqmi_cci",
                 "libqmi_common_so",
                 "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.soter@1.0-provision",
+    owner: "sony",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/vendor.qti.hardware.soter@1.0-provision",
+            ],
+            shared_libs: [
                 "libc",
+                "libcutils",
+                "liblog",
+                "libutils",
+                "libhardware",
+                "libhidlbase",
+                "libhidltransport",
+                "libhwbinder",
+                "vendor.qti.hardware.soter@1.0",
+                "libc++",
                 "libm",
                 "libdl",
             ],
@@ -22269,7 +23240,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/vppservice",
             ],
             shared_libs: [
-                "libhidlbase-v32",
+                "libhidlbase",
                 "libhidltransport",
                 "liblog",
                 "libhwbinder",
@@ -22277,6 +23248,7 @@ cc_prebuilt_binary {
                 "libhardware",
                 "vendor.qti.hardware.vpp@1.1",
                 "vendor.qti.hardware.vpp@1.2",
+                "vendor.qti.hardware.vpp@1.3",
                 "libcutils",
                 "libvpplibrary",
                 "libqdMetaData",
@@ -22342,6 +23314,9 @@ cc_prebuilt_binary {
                 "liblbs_core",
                 "liblog",
                 "libandroid_net",
+                "libavservices_minijail",
+                "libcdfw_remote_api",
+                "libqcc_file_agent",
                 "libc++",
                 "libc",
                 "libm",
@@ -22378,7 +23353,13 @@ cc_prebuilt_binary {
                 "libloc_core",
                 "libizat_core",
                 "liblbs_core",
+                "libavservices_minijail",
                 "libgdtap",
+                "libasn1cper",
+                "libasn1crt",
+                "libasn1crtx",
+                "libxtwifi_server_protocol",
+                "libxtwifi_server_protocol_uri_v3",
                 "liblowi_client",
                 "libc++",
                 "libc",
@@ -22404,10 +23385,42 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/xtwifi-inet-agent",
             ],
             shared_libs: [
+                "libc",
                 "libcutils",
                 "liblog",
                 "libcurl",
                 "libgps.utils",
+                "libavservices_minijail",
+                "libc++",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "dpmd",
+    owner: "sony",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/bin/dpmd",
+            ],
+            shared_libs: [
+                "libdpmframework",
+                "libdiag_system",
+                "libhardware_legacy",
+                "libhidlbase",
+                "libcutils",
+                "libutils",
+                "com.qualcomm.qti.dpm.api@1.0",
                 "libc++",
                 "libc",
                 "libm",
@@ -22420,7 +23433,7 @@ cc_prebuilt_binary {
         none: true,
     },
     prefer: true,
-    soc_specific: true,
+    system_ext_specific: true,
 }
 
 install_symlink {
@@ -22435,4 +23448,46 @@ install_symlink {
     system_ext_specific: true,
     installed_location: "priv-app/ims/lib/arm64/libimsmedia_jni.so",
     symlink_target: "/system_ext/lib64/libimsmedia_jni.so",
+}
+
+install_symlink {
+    name: "vendor_lib_libEGL_adreno_so",
+    soc_specific: true,
+    installed_location: "lib/libEGL_adreno.so",
+    symlink_target: "/vendor/lib/egl/libEGL_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib_libGLESv2_adreno_so",
+    soc_specific: true,
+    installed_location: "lib/libGLESv2_adreno.so",
+    symlink_target: "/vendor/lib/egl/libGLESv2_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib_libq3dtools_adreno_so",
+    soc_specific: true,
+    installed_location: "lib/libq3dtools_adreno.so",
+    symlink_target: "/vendor/lib/egl/libq3dtools_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libEGL_adreno_so",
+    soc_specific: true,
+    installed_location: "lib64/libEGL_adreno.so",
+    symlink_target: "/vendor/lib64/egl/libEGL_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libGLESv1_CM_adreno_so",
+    soc_specific: true,
+    installed_location: "lib64/libGLESv1_CM_adreno.so",
+    symlink_target: "/vendor/lib64/egl/libGLESv2_adreno.so",
+}
+
+install_symlink {
+    name: "vendor_lib64_libq3dtools_adreno_so",
+    soc_specific: true,
+    installed_location: "lib64/libq3dtools_adreno.so",
+    symlink_target: "/vendor/lib64/egl/libq3dtools_adreno.so",
 }
