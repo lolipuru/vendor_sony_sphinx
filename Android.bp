@@ -1735,7 +1735,6 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/hw/lights.default.so",
             ],
             shared_libs: [
-                "android.hardware.light@2.0",
                 "liblog",
                 "libcutils",
                 "liblights-core",
@@ -1751,7 +1750,6 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/lights.default.so",
             ],
             shared_libs: [
-                "android.hardware.light@2.0",
                 "liblog",
                 "libcutils",
                 "liblights-core",
@@ -4977,49 +4975,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libhalsensor.adux1050.somc",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libhalsensor.adux1050.somc.so",
-            ],
-            shared_libs: [
-                "libmiscta",
-                "liblog",
-                "libcutils",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libhalsensor.adux1050.somc.so",
-            ],
-            shared_libs: [
-                "libmiscta",
-                "liblog",
-                "libcutils",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libhdcprx_module",
     owner: "sony",
     strip: {
@@ -7888,6 +7843,45 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libssc_default_listener",
+    owner: "sony",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/libssc_default_listener.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libsdsprpc",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libssc_default_listener.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libsdsprpc",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libssd",
     owner: "sony",
     strip: {
@@ -8877,73 +8871,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "nfc_nci_nxp",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/nfc_nci_nxp.so",
-            ],
-            shared_libs: [
-                "libbase",
-                "libcutils",
-                "libhwbinder",
-                "libhardware",
-                "libmiscta",
-                "libhardware_legacy",
-                "libhidlbase",
-                "libhidltransport",
-                "liblog",
-                "libutils",
-                "android.hardware.nfc@1.0",
-                "android.hardware.nfc@1.1",
-                "android.hardware.secure_element@1.0",
-                "ese_spi_nxp",
-                "vendor.nxp.nxpese@1.0",
-                "vendor.nxp.eventprocessor@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/nfc_nci_nxp.so",
-            ],
-            shared_libs: [
-                "libbase",
-                "libcutils",
-                "libhwbinder",
-                "libhardware",
-                "libmiscta",
-                "libhardware_legacy",
-                "libhidlbase",
-                "libhidltransport",
-                "liblog",
-                "libutils",
-                "android.hardware.nfc@1.0",
-                "android.hardware.nfc@1.1",
-                "android.hardware.secure_element@1.0",
-                "ese_spi_nxp",
-                "vendor.nxp.nxpese@1.0",
-                "vendor.nxp.eventprocessor@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "sensors.ssc",
     owner: "sony",
     strip: {
@@ -9210,53 +9137,6 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "both",
     relative_install_path: "soundfx",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.nxp.eventprocessor@1.0",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/vendor.nxp.eventprocessor@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.nxp.eventprocessor@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase-v32",
-                "libhidltransport",
-                "libhwbinder",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
     prefer: true,
     soc_specific: true,
 }
@@ -16568,7 +16448,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libutils",
                 "vendor.qti.hardware.qccsyshal@1.0",
-                "libmmosal",
+                "libmmosal_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -16654,7 +16534,7 @@ cc_prebuilt_library_shared {
                 "libhidlbase",
                 "libutils",
                 "vendor.qti.hardware.qccsyshal@1.0",
-                "libmmosal",
+                "libmmosal_vendor",
                 "libc++",
                 "libc",
                 "libm",
@@ -17226,32 +17106,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libcutils",
                 "libc++",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libssc_default_listener",
-    owner: "sony",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libssc_default_listener.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libsdsprpc",
-                "libc++",
-                "libc",
                 "libm",
                 "libdl",
             ],
@@ -21303,44 +21157,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "android.hardware.nfc@1.1-service",
-    owner: "sony",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.nfc@1.1-service",
-            ],
-            shared_libs: [
-                "nfc_nci_nxp",
-                "libbase",
-                "libcutils",
-                "libhardware",
-                "liblog",
-                "libutils",
-                "android.hardware.nfc@1.0",
-                "android.hardware.nfc@1.1",
-                "ese_spi_nxp",
-                "libhidlbase",
-                "libhidltransport",
-                "libhwbinder",
-                "vendor.nxp.nxpnfc@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "illumination_service",
     owner: "sony",
     target: {
@@ -21349,7 +21165,6 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/illumination_service",
             ],
             shared_libs: [
-                "android.hardware.light@2.0",
                 "liblog",
                 "libcutils",
                 "libutils",

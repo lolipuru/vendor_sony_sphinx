@@ -790,7 +790,6 @@ PRODUCT_COPY_FILES += \
     vendor/sony/sphinx/proprietary/vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc \
     vendor/sony/sphinx/proprietary/vendor/etc/init/android.hardware.gnss@2.1-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss@2.1-service-qti.rc \
     vendor/sony/sphinx/proprietary/vendor/etc/init/android.hardware.keymaster@4.0-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.keymaster@4.0-service-qti.rc \
-    vendor/sony/sphinx/proprietary/vendor/etc/init/android.hardware.nfc@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.nfc@1.1-service.rc \
     vendor/sony/sphinx/proprietary/vendor/etc/init/cnd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnd.rc \
     vendor/sony/sphinx/proprietary/vendor/etc/init/dataadpl.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dataadpl.rc \
     vendor/sony/sphinx/proprietary/vendor/etc/init/dataqti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dataqti.rc \
@@ -1160,7 +1159,6 @@ PRODUCT_PACKAGES += \
     libgps.utils \
     libgpudataproducer \
     libgsl \
-    libhalsensor.adux1050.somc \
     libhdcprx_module \
     libhdcptx_module \
     libidd \
@@ -1227,6 +1225,7 @@ PRODUCT_PACKAGES += \
     libspcom \
     libspl \
     libssc \
+    libssc_default_listener \
     libssd \
     libstagefright_hdcp \
     libsuntory \
@@ -1248,14 +1247,12 @@ PRODUCT_PACKAGES += \
     libwvtee \
     libxml \
     libwvdrmengine \
-    nfc_nci_nxp \
     sensors.ssc \
     libasphere \
     libqcbassboost \
     libqcreverb \
     libqcvirt \
     libshoebox \
-    vendor.nxp.eventprocessor@1.0 \
     vendor.qti.data.factory@2.0 \
     vendor.qti.data.factory@2.1 \
     vendor.qti.data.slm@1.0 \
@@ -1510,7 +1507,6 @@ PRODUCT_PACKAGES += \
     libsettings \
     libslimclient \
     libsns_device_mode_stub \
-    libssc_default_listener \
     libsystem_health_mon \
     libtinyxml2_1 \
     libtpm \
@@ -1680,7 +1676,6 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service-qti \
     android.hardware.keymaster@4.0-strongbox-service-qti \
     android.hardware.keymaster@4.1-service-qti \
-    android.hardware.nfc@1.1-service \
     illumination_service \
     qcrild \
     vendor.display.color@1.0-service \
