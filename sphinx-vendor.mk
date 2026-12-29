@@ -1026,6 +1026,12 @@ PRODUCT_COPY_FILES += \
     vendor/sony/sphinx/proprietary/vendor/firmware/tzwvcpybuf.b06:$(TARGET_COPY_OUT_VENDOR)/firmware/tzwvcpybuf.b06 \
     vendor/sony/sphinx/proprietary/vendor/firmware/tzwvcpybuf.b07:$(TARGET_COPY_OUT_VENDOR)/firmware/tzwvcpybuf.b07 \
     vendor/sony/sphinx/proprietary/vendor/firmware/tzwvcpybuf.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/tzwvcpybuf.mdt \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.b00 \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.b01:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.b01 \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.b02:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.b02 \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.b03:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.b03 \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.b04:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.b04 \
+    vendor/sony/sphinx/proprietary/vendor/firmware/venus.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/venus.mdt \
     vendor/sony/sphinx/proprietary/vendor/lib/camera/com.qti.tuned.default.bin:$(TARGET_COPY_OUT_VENDOR)/lib/camera/com.qti.tuned.default.bin \
     vendor/sony/sphinx/proprietary/vendor/lib/camera/com.qti.tuned.default_full_iq.bin:$(TARGET_COPY_OUT_VENDOR)/lib/camera/com.qti.tuned.default_full_iq.bin \
     vendor/sony/sphinx/proprietary/vendor/lib/camera/com.sony.sensormodule.goby_s5k3m3sn.bin:$(TARGET_COPY_OUT_VENDOR)/lib/camera/com.sony.sensormodule.goby_s5k3m3sn.bin \
